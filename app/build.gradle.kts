@@ -30,7 +30,9 @@ android {
 dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
+
+    implementation(libs.androidx.lifecycle.runtime)
+    implementation(libs.androidx.activity.ktx)
+
     ksp(libs.room.compiler)
-implementation(libs.androidx.lifecycle.runtime)
-implementation(libs.androidx.activity.ktx)
 }
