@@ -25,9 +25,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      
       - name: Install XML checker
         run: sudo apt-get update && sudo apt-get install -y libxml2-utils
-            - name: Check XML files
+
+      - name: Check XML files
         run: |
           find . -type f -name "*.xml" \
             ! -path "./.git/*" \
@@ -44,5 +46,6 @@ jobs:
         with:
           name: MyLittleProgress-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
           
           
