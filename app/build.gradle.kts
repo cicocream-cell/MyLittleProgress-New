@@ -1,5 +1,19 @@
 
 plugins {
-    alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
 }
+
+android {
+    namespace = "com.mylittleprogress"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.mylittleprogress"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
+}
+
