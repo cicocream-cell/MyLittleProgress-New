@@ -1,0 +1,16 @@
+
+package com.mylittleprogress
+
+import androidx.room.Entity
+import androidx.room.Index
+
+@Entity(
+    tableName = "habit_completions",
+    primaryKeys = ["habitId", "date"],
+    indices = [Index("date")]
+)
+data class HabitCompletion(
+    val habitId: Long,
+    val date: String,
+    val completed: Boolean = true
+)
