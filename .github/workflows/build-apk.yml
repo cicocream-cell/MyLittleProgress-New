@@ -30,7 +30,8 @@ jobs:
         run: gradle wrapper --gradle-version 8.9
 
       - name: Build APK
-        run: gradle assembleDebug --stacktrace --info
+  run: gradle clean assembleDebug
+  
         
 
       - name: Upload APK
