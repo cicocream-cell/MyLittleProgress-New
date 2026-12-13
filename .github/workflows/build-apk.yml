@@ -29,14 +29,23 @@ jobs:
       - name: Install XML checker
         run: sudo apt-get update && sudo apt-get install -y libxml2-utils
 
+      
       - name: Check XML files
         run: |
+          echo "Checking first bytes of AndroidManifest.xml:"
+          xxd -g 1 -l 32 app/src/main/AndroidManifest.xml
+
+          echo "Checking first lines:"
+          sed -n '1,5l' app/src/main/AndroidManifest.xml
+
+          echo "Checking XML files:"
           find . -type f -name "*.xml" \
             ! -path "./.git/*" \
             -print0 | while IFS= read -r -d '' file; do
               echo "Checking: $file"
               xmllint --noout "$file"
             done
+            
 
       - name: Build APK
         run: gradle assembleDebug
