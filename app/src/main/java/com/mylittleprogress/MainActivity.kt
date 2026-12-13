@@ -1,7 +1,7 @@
 
 package com.mylittleprogress
 
-import android.app.Activity
+import androidx.activity.ComponentActivity
 import android.app.AlertDialog
 import android.os.Bundle
 import android.graphics.Color
@@ -13,7 +13,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
 
     private lateinit var database: HabitDatabase
     private lateinit var habitContainer: LinearLayout
