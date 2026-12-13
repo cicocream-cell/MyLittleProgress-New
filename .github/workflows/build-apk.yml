@@ -25,6 +25,16 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Install XML checker
+        run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+            - name: Check XML files
+        run: |
+          find . -type f -name "*.xml" \
+            ! -path "./.git/*" \
+            -print0 | while IFS= read -r -d '' file; do
+              echo "Checking: $file"
+              xmllint --noout "$file"
+            done
 
       - name: Build APK
         run: gradle assembleDebug
